@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Post a Product – Voice Mode</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; background: #fef9f4; color: #4f3b2b; }
+        .container { padding: 2rem; background: #fff; border: 2px solid #c97b3d; border-radius: 12px; box-shadow: 6px 6px 12px rgba(79,59,43,0.2); width: 92%; max-width: 720px; }
+        h1 { margin: 0 0 1rem; font-size: 1.6rem; text-align:center; }
+        .form-group { margin-bottom: 1rem; }
+        label { display: block; margin-bottom: 0.35rem; font-weight: 700; }
+        input, textarea, select { width: 100%; padding: 10px; border-radius: 8px; border: 2px solid #cbb9a0; font-size: 1rem; box-sizing: border-box; }
+        input:focus, textarea:focus, select:focus { border-color: #c97b3d; outline: 2px solid #f1d2bd; }
+        .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+        .actions { display:flex; gap:0.5rem; justify-content:center; margin-top: 1rem; }
+        .btn { background:#c97b3d; color:#fff; border: 2px solid #4f3b2b; padding:10px 16px; border-radius:10px; cursor:pointer; font-weight:700; }
+        .btn.alt { background:#fff; color:#4f3b2b; }
+        .note { color:#6b5b4b; font-size:0.95rem; text-align:center; }
+        #imagePreview img { border-radius: 8px; border: 1px solid #eee; margin-top: 8px; max-height: 160px; }
+        video { display:none; max-width:100%; margin-top:10px; border-radius:8px; }
+        canvas { display:none; }
+        .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: #323232; color: #fff; padding: 14px 24px; border-radius: 8px; font-size: 1rem; opacity: 0; pointer-events: none; transition: opacity 0.4s; z-index: 9999; }
+        .toast.show { opacity: 1; pointer-events: auto; }
+        kbd { display: inline-block; padding: 2px 6px; font: 0.9em monospace; color: #333; background-color: #eee; border: 1px solid #b4b4b4; border-radius: 3px; box-shadow: 1px 1px 0 #b4b4b4; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Post Your Product</h1>
+        <form id="productForm" onsubmit="event.preventDefault(); return false;">
+            <div class="form-group">
+                <label for="productName">Product Name</label>
+                <input type="text" id="productName" name="productName" disabled>
+            </div>
+            <div class="form-group">
+                <label for="productDescription">Product Description</label>
+                <textarea id="productDescription" name="productDescription" rows="4" disabled></textarea>
+            </div>
+            <div class="form-group">
+                <label for="productSection">Section/Category</label>
+                <select id="productSection" name="productSection" disabled>
+                    <option value="">Select a section</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Clothing">Clothing</option>
+                    <option value="Home">Home</option>
+                    <option value="Books">Books</option>
+                    <option value="Toys">Toys</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="productStock">Stock Quantity</label>
+                <input type="number" id="productStock" name="productStock" min="1" value="1" disabled>
+            </div>
+            <div class="form-group">
+                <label for="productPrice">Product Price (Rupees)</label>
+                <input type="number" id="productPrice" name="productPrice" min="0" value="1000" disabled>
+            </div>
+            <div class="form-group">
+                <label>Product Image</label>
+                <button type="button" id="openCameraBtn" class="camera-btn" disabled>Open Camera</button>
+                <div id="imagePreview" style="margin-top:10px;"></div>
+                <video id="cameraStream" style="display:none;max-width:100%;margin-top:10px;border-radius:8px;" autoplay playsinline></video>
+                <canvas id="cameraCanvas" style="display:none;"></canvas>
+            </div>
+            <div style="text-align:center;margin-top:1.5rem;">
+                <button type="button" id="postProductBtn" class="camera-btn" disabled>Post Product</button>
+            </div>
+        </form>
+        <div id="toast" class="toast"></div>
+    </div>
+
+    <script>
+        const productNameInput = document.getElementById('productName');
+        const productDescriptionInput = document.getElementById('productDescription');
+        const productPriceInput = document.getElementById('productPrice');
+        let currentPrice = 1000;
+        let lastSpokenText = "";
+        let isMuted = false;
+        let inHelpMenu = false;
+        const funNames = [
+            "Super Widget", "Magic Mug", "Incredible Pen", "Gadget Pro", "Happy Plant", "Cosmic Lamp", "Chill Bottle", "Smart Watch", "Rainbow Pillow", "Lucky Coin"
+        ];
+    const productSectionInput = document.getElementById('productSection');
+    const productStockInput = document.getElementById('productStock');
+    const openCameraBtn = document.getElementById('openCameraBtn');
+    const postProductBtn = document.getElementById('postProductBtn');
+    const imagePreview = document.getElementById('imagePreview');
+    const cameraStream = document.getElementById('cameraStream');
+    const cameraCanvas = document.getElementById('cameraCanvas');
+    const toast = document.getElementById('toast');
+    let selectedImageFile = null;
+    let cameraStreamTrack = null;
+
+        function speak(text, onEndCallback) {
+            if (isMuted) return;
+            window.speechSynthesis.cancel();
+            const message = new SpeechSynthesisUtterance(text);
+            message.lang = "en-IN";
+            message.volume = 1;
+            message.rate = 1.1;
+            message.pitch = 1.1;
+
+            if (onEndCallback && typeof onEndCallback === 'function') {
+                message.onend = onEndCallback;
+            }
+            lastSpokenText = text;
+            window.speechSynthesis.speak(message);
+        }
+
+        function giveInstruction(text, onActionCallback) {
+            productNameInput.disabled = true;
+            productDescriptionInput.disabled = true;
+            productPriceInput.disabled = true;
+            productSectionInput.disabled = true;
+            productStockInput.disabled = true;
+            openCameraBtn.disabled = true;
+            postProductBtn.disabled = true;
+            const fullText = `${text} You may now begin.`;
+            speak(fullText, onActionCallback);
+        }
+
+        function showHelpMenu() {
+            inHelpMenu = true;
+            const helpText = "Post Product Help Menu. Tab to move between fields. Up/Down to change price. Enter to post. Press H for help, R to repeat, M to mute or unmute, C to read all fields, G to go home, L to clear all fields, F for a fun product name, I to select or change image, D to remove image, Escape to exit help.";
+            speak(helpText);
+        }
+
+        function readAllFields() {
+            const name = productNameInput.value || "blank";
+            const desc = productDescriptionInput.value || "blank";
+            const price = productPriceInput.value || "blank";
+            const section = productSectionInput.value || "blank";
+            const stock = productStockInput.value || "blank";
+            let imageText = "No image selected.";
+            if (selectedImageFile) imageText = `Image selected.`;
+            speak(`Product name: ${name}. Description: ${desc}. Section: ${section}. Stock: ${stock}. Price: ${price} rupees. ${imageText}`);
+        }
+
+        function clearAllFields() {
+            productNameInput.value = "";
+            productDescriptionInput.value = "";
+            productPriceInput.value = 1000;
+            currentPrice = 1000;
+            productSectionInput.value = "";
+            productStockInput.value = 1;
+            selectedImageFile = null;
+            imagePreview.innerHTML = "";
+            cameraStream.style.display = 'none';
+            cameraCanvas.style.display = 'none';
+            if (cameraStreamTrack) { cameraStreamTrack.stop(); cameraStreamTrack = null; }
+            speak("All fields cleared.");
+        }
+        // --- CAMERA CAPTURE ---
+        function enableCameraStep() {
+            openCameraBtn.disabled = false;
+            openCameraBtn.focus();
+            speak("You are now on the product image step. Please take the product and place it in front of the camera. When ready, press Enter or Space to open the camera.");
+        }
+
+        openCameraBtn.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                startCameraCapture();
+            }
+        });
+        openCameraBtn.addEventListener('click', startCameraCapture);
+
+        function startCameraCapture() {
+            navigator.mediaDevices.getUserMedia({ video: true }).then(stream => {
+                cameraStream.style.display = 'block';
+                cameraCanvas.style.display = 'none';
+                cameraStream.srcObject = stream;
+                cameraStreamTrack = stream.getTracks()[0];
+                speak("Camera will take a shot in 5 seconds. Get ready.", () => {
+                    let count = 5;
+                    function countdown() {
+                        if (count > 0) {
+                            speak(count.toString(), () => {
+                                count--;
+                                setTimeout(countdown, 800);
+                            });
+                        } else {
+                            takeCameraShot();
+                        }
+                    }
+                    countdown();
+                });
+            }).catch(() => {
+                speak("Unable to access camera. Please check permissions.");
+            });
+        }
+
+        function takeCameraShot() {
+            const width = cameraStream.videoWidth;
+            const height = cameraStream.videoHeight;
+            cameraCanvas.width = width;
+            cameraCanvas.height = height;
+            cameraCanvas.getContext('2d').drawImage(cameraStream, 0, 0, width, height);
+            cameraCanvas.style.display = 'none';
+            cameraStream.style.display = 'none';
+            if (cameraStreamTrack) { cameraStreamTrack.stop(); cameraStreamTrack = null; }
+            cameraCanvas.toBlob(blob => {
+                selectedImageFile = new File([blob], 'product-photo.png', { type: 'image/png' });
+                const url = URL.createObjectURL(blob);
+                imagePreview.innerHTML = `<img src="${url}" alt="Product photo" style="max-width:100%;max-height:150px;" />`;
+                speak("Photo captured and ready. Press Enter to post product.");
+                postProductBtn.disabled = false;
+                postProductBtn.focus();
+            }, 'image/png');
+        }
+
+        function setRandomProductName() {
+            const randomName = funNames[Math.floor(Math.random() * funNames.length)];
+            productNameInput.value = randomName;
+            speak(`Fun product name set: ${randomName}.`);
+        }
+
+        function showToast(message) {
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3500);
+        }
+
+
+        // --- GUIDANCE FLOW ---
+        let hasSpokenWelcome = false;
+        function speakWelcomeIfNeeded() {
+            if (!hasSpokenWelcome) {
+                hasSpokenWelcome = true;
+                const welcomeText = "You are on the post product page. Let's start with the product name. Please type the name, then press the Tab key to continue. For help, press H.";
+                giveInstruction(welcomeText, () => {
+                    productNameInput.disabled = false;
+                    productNameInput.focus();
+                });
+            }
+        }
+
+        // Always trigger welcome on first user interaction, even after navigation
+        document.addEventListener('DOMContentLoaded', speakWelcomeIfNeeded);
+
+    document.addEventListener('keydown', (event) => {
+        // Only run global shortcuts if NOT typing in input/textarea (except for Tab/Enter navigation)
+        const active = document.activeElement;
+        const isTyping = active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA') && active !== openCameraBtn;
+        // Allow Tab/Enter navigation in fields, but block global shortcuts
+        if (isTyping) return;
+
+        // Image input: I to select/change, D to remove
+        if (event.key.toLowerCase() === 'i') {
+            event.preventDefault();
+            enableCameraStep();
+            return;
+        }
+        if (event.key.toLowerCase() === 'd') {
+            event.preventDefault();
+            if (selectedImageFile) {
+                selectedImageFile = null;
+                imagePreview.innerHTML = "";
+                speak("Image removed.");
+            } else {
+                speak("No image to remove.");
+            }
+            return;
+        }
+        // Help menu
+        if (event.key.toLowerCase() === 'h') {
+            event.preventDefault();
+            if (!inHelpMenu) {
+                showHelpMenu();
+            } else {
+                inHelpMenu = false;
+                speak("Exiting help menu. For help, press H.");
+            }
+            return;
+        }
+        // Exit help menu
+        if (inHelpMenu && event.key === 'Escape') {
+            event.preventDefault();
+            inHelpMenu = false;
+            speak("Exiting help menu. For help, press H.");
+            return;
+        }
+        if (inHelpMenu) return;
+        // Mute/unmute
+        if (event.key.toLowerCase() === 'm') {
+            event.preventDefault();
+            isMuted = !isMuted;
+            if (!isMuted) speak("Voice assistant unmuted.");
+            else window.speechSynthesis.cancel();
+            return;
+        }
+        // Repeat last
+        if (event.key.toLowerCase() === 'r') {
+            event.preventDefault();
+            if (lastSpokenText) speak(lastSpokenText);
+            return;
+        }
+        // Read all fields
+        if (event.key.toLowerCase() === 'c') {
+            event.preventDefault();
+            readAllFields();
+            return;
+        }
+
+
+        // Go home
+        if (event.key.toLowerCase() === 'g') {
+            event.preventDefault();
+            speak("Going to the home page.", () => {
+                window.location.href = 'index.html';
+            });
+            return;
+        }
+        // Clear all fields
+        if (event.key.toLowerCase() === 'l') {
+            event.preventDefault();
+            clearAllFields();
+            return;
+        }
+        // Fun random product name
+        if (event.key.toLowerCase() === 'f') {
+            event.preventDefault();
+            setRandomProductName();
+            return;
+        }
+        // Post product after image selection: Enter key when image input is focused
+        if (active === postProductBtn && (event.key === 'Enter' || event.key === ' ')) {
+            event.preventDefault();
+            postProduct();
+        }
+    });
+
+        productNameInput.addEventListener('keydown', (event) => {
+            if (event.key === 'Tab') {
+                event.preventDefault();
+                const enteredText = productNameInput.value.trim();
+                if (enteredText === "") {
+                    speak("The product name is empty. Please enter a name.", () => productNameInput.focus());
+                    return;
+                }
+                speak(`Product name set to: ${enteredText}.`, () => {
+                    const nextInstruction = "Now, enter the product description. Press Tab when you are done.";
+                    giveInstruction(nextInstruction, () => {
+                        productDescriptionInput.disabled = false;
+                        productDescriptionInput.focus();
+                    });
+                });
+            }
+        });
+
+        productDescriptionInput.addEventListener('keydown', (event) => {
+            if (event.key === 'Tab') {
+                event.preventDefault();
+                const enteredText = productDescriptionInput.value.trim();
+                if (enteredText === "") {
+                    speak("The description is empty. Please enter a description.", () => productDescriptionInput.focus());
+                    return;
+                }
+                speak(`Description is: ${enteredText}.`, () => {
+                    const sectionInstruction = "Now, select the section or category. Use the Up and Down arrow keys to choose the section. Press Tab when you are done.";
+                    giveInstruction(sectionInstruction, () => {
+                        productSectionInput.disabled = false;
+                        productSectionInput.focus();
+                    });
+                });
+            }
+        });
+        productSectionInput.addEventListener('keydown', (event) => {
+            if (event.key === 'Tab') {
+                event.preventDefault();
+                if (!productSectionInput.value) {
+                    speak("Please select a section or category.", () => productSectionInput.focus());
+                    return;
+                }
+                speak(`Section set to: ${productSectionInput.value}.`, () => {
+                    const stockInstruction = "Now, enter the stock quantity. Use the Up and Down arrow keys to change it. Press Tab when you are done.";
+                    giveInstruction(stockInstruction, () => {
+                        productStockInput.disabled = false;
+                        productStockInput.focus();
+                    });
+                });
+            } else if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+                event.preventDefault();
+                const options = Array.from(productSectionInput.options);
+                const currentIndex = options.findIndex(option => option.value === productSectionInput.value);
+                let newIndex = currentIndex;
+                if (event.key === "ArrowUp") {
+                    newIndex = (currentIndex - 1 + options.length) % options.length;
+                } else {
+                    newIndex = (currentIndex + 1) % options.length;
+                }
+                productSectionInput.value = options[newIndex].value;
+                speak(`Section changed to: ${productSectionInput.value}.`);
+            }
+        });
+
+        productStockInput.addEventListener('keydown', (event) => {
+            if (event.key === 'Tab') {
+                event.preventDefault();
+                const stockVal = parseInt(productStockInput.value, 10);
+                if (isNaN(stockVal) || stockVal < 1) {
+                    speak("Stock quantity must be at least 1.", () => productStockInput.focus());
+                    return;
+                }
+                speak(`Stock set to: ${stockVal}.`, () => {
+                    const priceInstruction = `Now, set the price. The current price is ${currentPrice} rupees. Use the Up and Down arrow keys to change it. Press Tab when done.`;
+                    giveInstruction(priceInstruction, () => {
+                        productPriceInput.disabled = false;
+                        productPriceInput.focus();
+                    });
+                });
+            } else if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+                event.preventDefault();
+                let stockVal = parseInt(productStockInput.value, 10);
+                if (isNaN(stockVal)) stockVal = 1; // Default if not a number
+
+                if (event.key === "ArrowUp") {
+                    stockVal++;
+                } else if (event.key === "ArrowDown" && stockVal > 1) {
+                    stockVal--;
+                }
+                productStockInput.value = stockVal;
+                speak(`Stock quantity: ${stockVal}.`);
+            }
+        });
+
+        function handleRealTimeFeedback(event) {
+            const lastChar = event.target.value.slice(-1);
+            if (lastChar === ' ') {
+                const words = event.target.value.trim().split(' ');
+                const lastWord = words[words.length - 1];
+                if (lastWord) speak(lastWord);
+            } else {
+                speak(lastChar);
+            }
+        }
+
+        productNameInput.addEventListener('input', handleRealTimeFeedback);
+        productDescriptionInput.addEventListener('input', handleRealTimeFeedback);
+        productPriceInput.addEventListener('input', handleRealTimeFeedback);
+
+        productPriceInput.addEventListener('keydown', (event) => {
+            if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+                event.preventDefault();
+                currentPrice += (event.key === "ArrowUp" ? 50 : -50);
+                if (currentPrice < 0) currentPrice = 0;
+                productPriceInput.value = currentPrice;
+                speak(`Rupees ${currentPrice}`);
+            } else if (event.key === 'Tab') {
+                event.preventDefault();
+                speak(`Price set to ${currentPrice} rupees.`, () => {
+                    productPriceInput.disabled = true;
+                    enableCameraStep();
+                });
+            }
+        });
+
+
+        postProductBtn.addEventListener('click', postProduct);
+        postProductBtn.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                postProduct();
+            }
+        });
+
+        function postProduct() {
+            // Simulate posting
+            const name = productNameInput.value.trim();
+            const desc = productDescriptionInput.value.trim();
+            const section = productSectionInput.value;
+            const stock = productStockInput.value;
+            const price = productPriceInput.value;
+            if (!name || !desc || !section || !stock || !price || !selectedImageFile) {
+                speak("Please complete all fields and take a product photo before posting.");
+                return;
+            }
+            speak(`Product posted: ${name}, section ${section}, stock ${stock}, price ${price} rupees. Thank you.`, () => {
+                showToast("Product posted successfully!");
+                setTimeout(() => { window.location.href = 'index.html'; }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>

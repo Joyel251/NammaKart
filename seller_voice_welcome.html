@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Seller Voice Assistant – NammaKart</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background: #fef9f4; color: #4f3b2b; }
+        .container { padding: 2rem; background: #fff; border: 2px solid #c97b3d; border-radius: 12px; box-shadow: 6px 6px 12px rgba(79,59,43,0.2); width: 92%; max-width: 680px; text-align: center; }
+        h1 { margin: 0 0 0.5rem; font-size: 1.8rem; }
+        p { margin: 0.4rem 0; line-height: 1.6; }
+        .btns { margin-top: 1rem; display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap; }
+        .btn { background: #c97b3d; color: #fff; border: 2px solid #4f3b2b; padding: 0.6rem 0.9rem; border-radius: 8px; cursor: pointer; font-weight: 700; }
+        .btn.alt { background: #fff; color: #4f3b2b; }
+        kbd { display: inline-block; padding: 3px 5px; font: 0.9em monospace; color: #333; background-color: #eee; border: 1px solid #b4b4b4; border-radius: 3px; box-shadow: 1px 1px 0 #b4b4b4; }
+        .note { font-size: 0.95rem; color: #6b5b4b; }
+    </style>
+    <script>
+    let hasSpokenWelcomeMessage = false; let lastSpokenText = ""; let isMuted = false; let inHelpMenu = false;
+    function speak(text, onEnd){ if(isMuted) return; try{ speechSynthesis.cancel(); }catch(_){} const u=new SpeechSynthesisUtterance(text); u.lang='en-IN'; u.rate=1.05; u.pitch=1.05; if(onEnd) u.onend=onEnd; lastSpokenText=text; try{ speechSynthesis.speak(u); }catch(_){} }
+    function speakInitialPrompt(){ if(!hasSpokenWelcomeMessage){ hasSpokenWelcomeMessage=true; speak('Welcome to the Seller Voice Assistant. Press the spacebar to hear your options. Press H for help.'); }}
+        function showHelpMenu(){ inHelpMenu=true; speak('Help menu. Press Spacebar to hear options. Press P to post a product. Press R to repeat. Press M to mute or unmute. Press C to read this page. Press G to go to the home page. Press Escape to exit help.'); }
+        function handleKey(e){ if(!hasSpokenWelcomeMessage && e.type==='keydown'){ speakInitialPrompt(); }
+            if(e.key?.toLowerCase()==='h'){ e.preventDefault(); if(!inHelpMenu) showHelpMenu(); else { inHelpMenu=false; speak('Exiting help menu. Press spacebar for options.'); } return; }
+            if(inHelpMenu && e.key==='Escape'){ e.preventDefault(); inHelpMenu=false; speak('Exiting help menu. Press spacebar for options.'); return; }
+            if(inHelpMenu) return;
+            if(e.key?.toLowerCase()==='m'){ e.preventDefault(); isMuted=!isMuted; if(!isMuted) speak('Voice assistant unmuted.'); else speechSynthesis.cancel(); return; }
+            if(e.key?.toLowerCase()==='r'){ e.preventDefault(); if(lastSpokenText) speak(lastSpokenText); return; }
+            if(e.key?.toLowerCase()==='c'){ e.preventDefault(); const t=document.querySelector('.container')?.innerText||'No content.'; speak('Reading page. ' + t); return; }
+            if(e.key===' '||e.code==='Space'){ e.preventDefault(); speak('Press P to post a product. Press H for help. Press G to go to the home page.'); return; }
+            if(e.key?.toLowerCase()==='p'){ e.preventDefault(); speak('Opening the post product page.', ()=>{ window.location.href='seller_voice_post.html'; }); return; }
+            if(e.key?.toLowerCase()==='g'){ e.preventDefault(); speak('Going to the home page.', ()=>{ window.location.href='index.html'; }); return; }
+        }
+    // Try to auto-speak on load; also bind first interaction as fallback
+    window.addEventListener('DOMContentLoaded', function(){ setTimeout(speakInitialPrompt, 200); });
+    window.addEventListener('click', speakInitialPrompt, { once: true });
+    window.addEventListener('keydown', handleKey);
+    </script>
+    <body>
+        <div class="container" role="main" aria-labelledby="va-title">
+            <h1 id="va-title">Seller Voice Assistant</h1>
+            <p>This mode is designed for blind or low‑vision artisans.</p>
+            <p class="note">Press <kbd>Space</kbd> to hear options. Press <kbd>H</kbd> for help.</p>
+            <div class="btns">
+                <button class="btn" onclick="window.location.href='seller_voice_post.html'">Start: Post a Product</button>
+                <a class="btn alt" href="seller_products.html">Back to Products</a>
+            </div>
+        </div>
+    </body>
+</head>
+</html>

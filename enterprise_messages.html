@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Messages - Enterprise - NammaKart</title>
+	<link rel="stylesheet" href="styles.css" />
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+	<nav class="navbar">
+		<div class="nav-container">
+			<div class="nav-logo">
+				<a href="index.html">
+					<img src="assets/logo.png?height=40&width=120&text=NammaKart+Logo" alt="NammaKart Logo" class="logo-image" />
+					<h2 class="logo-text">NammaKart</h2>
+				</a>
+			</div>
+			<div class="nav-links">
+				<a href="index.html" class="nav-link">Home</a>
+				<a href="buyer.html" class="nav-link">Buyer</a>
+				<a href="seller.html" class="nav-link">Seller</a>
+			</div>
+		</div>
+	</nav>
+
+	<main class="dashboard-page">
+		<div class="dashboard-layout">
+			<aside class="side-nav">
+				<div class="side-profile">
+					<img id="sidebarAvatar" class="side-avatar" src="assets/c2.png" alt="Profile" />
+					<h3 id="sidebarName" class="side-name">Enterprise</h3>
+					<p class="side-meta"><span id="sidebarRole">Enterprise</span></p>
+				</div>
+				<ul class="side-links">
+					<li><a href="enterprise_dashboard.html#section-overview">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+						<span>Overview</span>
+					</a></li>
+					<li><a href="enterprise_freelancers.html">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+						<span>Freelancers</span>
+					</a></li>
+					<li class="active"><a href="enterprise_messages.html">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a4 4 0 0 1-4 4H7l-4 4V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/></svg>
+						<span>Messages</span>
+					</a></li>
+					<li><a href="enterprise_settings.html">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.65 1.65 0 0 0 15 19.4a1.65 1.65 0 0 0-1 .6l-.09.09a2 2 0 1 1-3-3l.09-.09A1.65 1.65 0 0 0 8.6 15a1.65 1.65 0 0 0-1.82-.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 9 1.65 1.65 0 0 0 4 8l-.09-.09a2 2 0 1 1 3-3L7 5a1.65 1.65 0 0 0 1-.6 1.65 1.65 0 0 0 .33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 15 4.6a1.65 1.65 0 0 0 1-.6l.09-.09a2 2 0 1 1 3 3L19 7a1.65 1.65 0 0 0 .6 1 1.65 1.65 0 0 0 1.82.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 15z"/></svg>
+						<span>Settings</span>
+					</a></li>
+				</ul>
+			</aside>
+
+			<section class="content-area">
+				<section class="dash-header">
+					<h1 class="page-title"><span class="gradient-text">Messages</span></h1>
+					<p class="subtitle">Conversations with artisans</p>
+				</section>
+
+				<div class="board">
+					<div class="note-card wide">
+						<div class="tape"></div>
+						<h3 class="note-title">Inbox</h3>
+						<ul id="messageList" class="activity-list">
+							<li class="activity-item">No messages yet.</li>
+						</ul>
+					</div>
+
+					<div class="note-card wide">
+						<div class="pin"></div>
+						<h3 class="note-title">Compose Message</h3>
+						<div class="form-group" style="margin-bottom:.6rem;">
+							<label class="form-label">To</label>
+							<input id="msgTo" class="form-input" type="text" placeholder="artisan id or name"/>
+						</div>
+						<div class="form-group" style="margin-bottom:.6rem;">
+							<label class="form-label">Message</label>
+							<textarea id="msgBody" class="form-input" style="min-height:100px;" placeholder="Write your message..."></textarea>
+						</div>
+						<button id="sendMsg" class="cta-btn cta-primary">Send</button>
+					</div>
+				</div>
+			</section>
+		</div>
+	</main>
+
+	<style>
+		.dashboard-page { padding: 7rem 2rem 3rem; background: var(--primary-bg); background-image: var(--paper-texture); min-height: 100vh; }
+		.dashboard-layout { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 260px 1fr; gap: 1.25rem; }
+		.side-nav { background: var(--card-bg); border: 2px solid var(--accent-clay); padding: 1rem; box-shadow: 4px 4px 8px rgba(79,59,43,0.2); height: fit-content; position: sticky; top: 6.5rem; z-index: 5; }
+		.side-profile { text-align: center; margin-bottom: 1rem; }
+		.side-avatar { width: 86px; height: 86px; border-radius: 8px; object-fit: cover; border: 2px solid var(--accent-clay); box-shadow: 2px 2px 6px rgba(79,59,43,0.25); }
+		.side-name { font-family: "Amatic SC", cursive; font-size: 1.6rem; margin-top: 0.4rem; }
+		.side-meta { color: var(--text-secondary); font-size: 0.95rem; }
+		.side-links { list-style: none; display: grid; gap: 0.25rem; }
+		.side-links li { border: 2px solid transparent; transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease; position: relative; }
+		.side-links li a { display: flex; align-items: center; gap: 0.6rem; padding: 0.55rem 0.6rem; color: inherit; text-decoration: none; }
+		.side-links li svg { width: 18px; height: 18px; color: var(--accent-clay); pointer-events: none; }
+		.side-links li:hover { background: var(--hover-bg); border-color: var(--accent-clay); transform: translateX(2px); }
+		.side-links li.active { background: rgba(201,123,61,0.08); border-color: var(--accent-clay); }
+		.content-area { display: grid; gap: 1rem; }
+		.page-title { font-family: "Amatic SC", cursive; font-size: 2.4rem; }
+		.board { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; align-items: start; }
+		.note-card { position: relative; background: var(--card-bg); border: 2px dashed var(--border-color); padding: 1rem; box-shadow: 6px 6px 12px rgba(79,59,43,0.2); transform: rotate(-0.5deg); transition: transform .2s ease, box-shadow .2s ease; }
+		.note-card:hover { transform: rotate(0deg) translateY(-4px); box-shadow: 10px 10px 20px rgba(79,59,43,0.25); }
+		.note-card .tape { position: absolute; top: -8px; left: 40%; width: 60px; height: 18px; background: var(--accent-parchment); opacity: 0.8; transform: rotate(3deg); box-shadow: 0 2px 4px rgba(0,0,0,0.1); pointer-events: none; }
+		.note-card .pin { position: absolute; top: -10px; left: 10px; width: 14px; height: 14px; background: var(--accent-clay); border-radius: 50%; box-shadow: 0 2px 4px rgba(0,0,0,0.2); pointer-events: none; }
+		.note-card.wide { grid-column: span 2; }
+		.note-title { font-family: "Amatic SC", cursive; font-size: 1.6rem; margin-bottom: 0.5rem; }
+		.activity-list { list-style: none; }
+		.activity-item { padding: 0.6rem 0; border-bottom: 1px dashed var(--border-color); }
+		.activity-item:last-child { border-bottom: none; }
+		.form-input { background: var(--card-bg); border:2px solid var(--border-color); padding:.55rem .7rem; }
+		.cta-btn { display: inline-flex; align-items: center; background: var(--card-bg); border: 2px solid var(--accent-clay); padding: 0.55rem 0.85rem; box-shadow: 2px 2px 4px rgba(79,59,43,0.2); cursor: pointer; font-weight: 700; transition: transform .15s ease, box-shadow .15s ease; }
+		.cta-btn:hover { transform: translateY(-1px); box-shadow: 3px 3px 6px rgba(79,59,43,0.25); }
+		.cta-primary { background: var(--accent-clay); color: #fff; border-color: var(--accent-walnut); }
+		@media (max-width: 1024px) { .dashboard-layout { grid-template-columns: 1fr; } .side-nav { position: static; } }
+	</style>
+
+    <script src="mock_data.js"></script>
+    <script>
+		(function(){
+			const token = localStorage.getItem('token');
+			if (!token) { window.location.href = 'enterprise.html'; return; }
+
+            async function loadMe(){
+				try {
+					const res = await fetch('http://localhost:3000/me', { headers: { 'Authorization': `Bearer ${token}` } });
+					const data = await res.json();
+					const user = data.user || {};
+					document.getElementById('sidebarName').textContent = user.name || user.company || user.email || 'Enterprise';
+					document.getElementById('sidebarRole').textContent = (user.role || 'Enterprise');
+					document.getElementById('sidebarAvatar').src = (user.profile_image || 'assets/c2.png');
+                    renderInbox();
+                } catch(e){}
+			}
+
+            function prefillRecipient(){
+				const to = localStorage.getItem('nk_message_to');
+				if (to){ document.getElementById('msgTo').value = to; localStorage.removeItem('nk_message_to'); }
+			}
+
+            function renderInbox(){
+                const ul = document.getElementById('messageList');
+                ul.innerHTML = '';
+                const items = window.mockData?.messages?.toEnterprise || [];
+                if (!items.length){ ul.innerHTML = '<li class="activity-item">No messages yet.</li>'; return; }
+                items.forEach(m => {
+                    const li = document.createElement('li');
+                    li.className = 'activity-item';
+                    li.textContent = `${m.from}: ${m.text} · ${m.when}`;
+                    ul.appendChild(li);
+                });
+            }
+
+			document.getElementById('sendMsg').addEventListener('click', function(){
+				const to = (document.getElementById('msgTo').value || '').trim();
+				const body = (document.getElementById('msgBody').value || '').trim();
+				if (!to || !body) { alert('Please fill recipient and message'); return; }
+				alert('Message sent to ' + to);
+				document.getElementById('msgBody').value = '';
+			});
+
+			loadMe();
+			prefillRecipient();
+		})();
+	</script>
+</body>
+</html>

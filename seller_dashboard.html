@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Seller Dashboard - NammaKart</title>
+	<link rel="stylesheet" href="styles.css" />
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+	<nav class="navbar">
+		<div class="nav-container">
+			<div class="nav-logo">
+				<a href="index.html">
+					<img src="assets/logo.png?height=40&width=120&text=NammaKart+Logo" alt="NammaKart Logo" class="logo-image" />
+					<h2 class="logo-text">NammaKart</h2>
+				</a>
+			</div>
+			<div class="nav-links">
+				<a href="index.html" class="nav-link">Home</a>
+				<a href="buyer.html" class="nav-link">Buyer</a>
+				<a href="enterprise.html" class="nav-link">Enterprise</a>
+			</div>
+		</div>
+	</nav>
+
+    <main class="dashboard-page">
+        <div class="dashboard-layout">
+            <!-- Sidebar Navigation -->
+            <aside class="side-nav" data-animate>
+                <div class="side-profile">
+                    <img id="sidebarAvatar" class="side-avatar" src="assets/artisan.jpg" alt="Profile" />
+                    <h3 id="sidebarName" class="side-name">Seller</h3>
+                    <p class="side-meta"><span id="sidebarRole">Artisan</span></p>
+                </div>
+                <ul class="side-links">
+                    <li class="active"><a href="seller_dashboard.html#section-overview">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                        <span>Overview</span>
+                    </a></li>
+                    <li><a href="seller_products.html">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 16V8a2 2 0 0 0-1.2-1.8l-6-3a2 2 0 0 0-1.8 0l-6 3A2 2 0 0 0 4 8v8a2 2 0 0 0 1.1 1.8l6 3a2 2 0 0 0 1.8 0l6-3A2 2 0 0 0 21 16Z"/></svg>
+                        <span>Products</span>
+                    </a></li>
+                    <li><a href="seller_orders.html">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                        <span>Orders</span>
+                    </a></li>
+                    <li><a href="seller_services.html">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg>
+                        <span>Services</span>
+                    </a></li>
+                    <li><a href="seller_courses.html">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19.5V6l8-3 8 3v13.5"/><path d="M12 8v13"/></svg>
+                        <span>Courses</span>
+                    </a></li>
+                    <li><a href="seller_messages.html">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a4 4 0 0 1-4 4H7l-4 4V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/></svg>
+                        <span>Messages</span>
+                    </a></li>
+                    <li><a href="seller_settings.html">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.65 1.65 0 0 0 15 19.4a1.65 1.65 0 0 0-1 .6l-.09.09a2 2 0 1 1-3-3l.09-.09A1.65 1.65 0 0 0 8.6 15a1.65 1.65 0 0 0-1.82-.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 9 1.65 1.65 0 0 0 4 8l-.09-.09a2 2 0 1 1 3-3L7 5a1.65 1.65 0 0 0 1-.6 1.65 1.65 0 0 0 .33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 15 4.6a1.65 1.65 0 0 0 1-.6l.09-.09a2 2 0 1 1 3 3L19 7a1.65 1.65 0 0 0 .6 1 1.65 1.65 0 0 0 1.82.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 15z"/></svg>
+                        <span>Settings</span>
+                    </a></li>
+                </ul>
+                <div class="side-footer">
+                    <button class="action-btn" id="ctaCreateProduct">Create Product</button>
+                </div>
+            </aside>
+
+            <!-- Content Area -->
+            <section class="content-area">
+			<section class="dash-header" data-animate>
+				<h1 class="page-title">
+					<span class="gradient-text">Welcome,</span>
+					<span id="sellerName" class="gradient-text">Seller</span>
+				</h1>
+				<p class="subtitle">Manage your shop, showcase your craft, and grow your business</p>
+				<div class="header-actions">
+					<a class="action-link" href="profile_setup.html">Complete Profile</a>
+					<button id="logout" class="action-link alt">Logout</button>
+				</div>
+			</section>
+
+            <!-- Profile Completion Wizard -->
+            <section id="section-overview" class="card wizard" data-animate>
+				<div class="wizard-header">
+					<h3 class="card-title">Complete your profile</h3>
+					<div class="progress" aria-label="Profile completion">
+						<div class="progress-bar" id="profileProgressBar" style="width: 0%"></div>
+						<span id="profileProgressText" class="progress-text">0%</span>
+					</div>
+				</div>
+				<ul id="profileSteps" class="steps-list"></ul>
+				<div class="wizard-actions">
+					<a id="nextStepCta" href="profile_setup.html" class="action-link pulse">Continue setup</a>
+					<small class="hint">Finish all steps to unlock better visibility</small>
+				</div>
+			</section>
+
+			<!-- New Paper Board Layout -->
+			<div class="board" data-animate>
+				<div class="note-card large" id="card-shop">
+					<div class="tape"></div>
+					<h3 class="note-title">My Shop</h3>
+					<p class="label">Shop Name</p>
+					<p id="shopName" class="value skeleton" style="width: 60%">&nbsp;</p>
+					<p class="label">Artisan Type</p>
+					<p id="artisanType" class="value skeleton" style="width: 50%">&nbsp;</p>
+					<p class="label">Rating</p>
+					<p id="statRating" class="value skeleton" style="width: 80px">&nbsp;</p>
+                    <div class="card-actions" style="margin-top: .6rem;">
+                        <a href="#" id="openWizardFromEdit" class="action-link">Edit Profile</a>
+                    </div>
+				</div>
+
+				<div class="note-card" id="card-stats">
+					<div class="pin"></div>
+					<h3 class="note-title">Stats</h3>
+					<div class="mini-stats">
+						<div class="mini">
+							<span class="mini-label">Orders</span>
+							<span id="statOrders" class="mini-value skeleton" style="width:48px">&nbsp;</span>
+						</div>
+						<div class="mini">
+							<span class="mini-label">Products</span>
+							<span id="statProducts" class="mini-value skeleton" style="width:48px">&nbsp;</span>
+						</div>
+					</div>
+				</div>
+
+				<!-- Removed Finish Setup card per request -->
+
+				<div class="note-card wide" id="card-story">
+					<div class="pin"></div>
+					<h3 class="note-title">My Story</h3>
+					<p class="label">Skills</p>
+					<p id="skills" class="value skeleton" style="width: 70%">&nbsp;</p>
+					<p class="label">Bio</p>
+					<p id="bio" class="value skeleton" style="width: 85%">&nbsp;</p>
+				</div>
+
+				<div class="note-card" id="card-actions">
+					<div class="tape"></div>
+					<h3 class="note-title">Quick Actions</h3>
+					<div class="actions-grid">
+						<button class="action-btn">Add Product</button>
+						<button class="action-btn">View Orders</button>
+						<button class="action-btn">Share Shop</button>
+					</div>
+				</div>
+
+				<div class="note-card wide" id="card-activity">
+					<div class="pin"></div>
+					<h3 class="note-title">Activity</h3>
+					<ul class="activity-list">
+						<li class="activity-item">Welcome to your new dashboard 🎉</li>
+						<li class="activity-item">Set up your profile to get started</li>
+					</ul>
+				</div>
+
+				<!-- Replaced with Reminders card -->
+				<div class="note-card" id="card-reminders">
+					<div class="pin"></div>
+					<h3 class="note-title">Reminders</h3>
+					<ul class="activity-list">
+						<li class="activity-item">Add your first product</li>
+						<li class="activity-item">Share your shop link</li>
+						<li class="activity-item">Upload clear product photos</li>
+					</ul>
+				</div>
+			</div>
+            </section>
+		</div>
+	</main>
+
+	<!-- Profile Completion Modal -->
+	<div id="profileModal" class="modal-overlay" aria-hidden="true">
+		<div class="modal" role="dialog" aria-labelledby="modalTitle" aria-modal="true">
+			<button class="modal-close" id="modalClose" aria-label="Close">×</button>
+			<h3 id="modalTitle" class="modal-title">Complete your profile</h3>
+			<div class="modal-stepper">
+				<div class="step-dot" data-step-dot="1">1</div>
+				<div class="step-line"></div>
+				<div class="step-dot" data-step-dot="2">2</div>
+			</div>
+			<div class="modal-body">
+				<!-- Step 1: Basic Info -->
+				<div class="modal-step" data-step="1">
+					<div class="form-group">
+						<label class="form-label" for="m_name">Your Name</label>
+						<input id="m_name" class="form-input" type="text" placeholder="Enter your name" />
+					</div>
+					<div class="form-group">
+						<label class="form-label" for="m_location">Location</label>
+						<input id="m_location" class="form-input" type="text" placeholder="City, Country" />
+					</div>
+					<div class="form-group">
+						<label class="form-label">Profile Picture</label>
+						<div class="uploader" id="profileUploader">
+							<input id="m_profile_image_file" type="file" accept="image/*" style="display:none" />
+							<div class="upload-drop" id="uploadDrop">
+								<div class="upload-preview" id="m_profile_preview" style="background-image: url('assets/artisan.jpg');"></div>
+								<div class="upload-text">Drop image here or <button type="button" class="upload-btn" id="pickImage">choose file</button></div>
+							</div>
+						</div>
+						<input id="m_profile_image" type="hidden" />
+					</div>
+					<div class="form-group">
+						<label class="form-label" for="m_phone">Phone (optional)</label>
+						<input id="m_phone" class="form-input" type="text" placeholder="Mobile number" />
+					</div>
+					<p id="m_step1_error" class="modal-error"></p>
+				</div>
+				<!-- Step 2: Artisan Details -->
+				<div class="modal-step" data-step="2" hidden>
+					<div class="form-group">
+						<label class="form-label" for="m_artisan_type">Artisan Type</label>
+						<input id="m_artisan_type" class="form-input" type="text" placeholder="e.g., Weaver, Potter" />
+					</div>
+					<div class="form-group">
+						<label class="form-label" for="m_shop_name">Shop Name</label>
+						<input id="m_shop_name" class="form-input" type="text" placeholder="Your shop name" />
+					</div>
+					<div class="form-group">
+						<label class="form-label" for="m_skills">Skills</label>
+						<input id="m_skills" class="form-input" type="text" placeholder="e.g., weaving, dyeing" />
+					</div>
+					<div class="form-group">
+						<label class="form-label" for="m_bio">Bio</label>
+						<textarea id="m_bio" class="form-input" style="min-height: 100px;" placeholder="Tell buyers about your craft"></textarea>
+					</div>
+					<p id="m_step2_error" class="modal-error"></p>
+				</div>
+			</div>
+			<div class="modal-footer">
+				<button id="modalBack" class="wizard-btn" disabled>Back</button>
+				<button id="modalNext" class="wizard-btn primary">Save & Continue</button>
+				<button id="modalSkip" class="wizard-btn link">Later</button>
+			</div>
+		</div>
+	</div>
+
+	<!-- Toast -->
+	<div id="toast" style="position:fixed; top:20px; right:20px; z-index:9999; display:none; align-items:center; gap:12px; background:#fff; border:1px solid rgba(0,0,0,0.08); box-shadow:0 10px 30px rgba(201,123,61,0.25); padding:12px 16px; border-radius:10px;">
+		<svg id="toastCheck" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));">
+			<path d="M20 6L9 17l-5-5" style="stroke-dasharray: 40; stroke-dashoffset: 40;"></path>
+		</svg>
+		<span id="toastMsg" style="font-family: 'Inter', sans-serif; color:#2e7d32; font-weight:600;">Success</span>
+	</div>
+
+	<style>
+		.dashboard-page { padding: 7rem 2rem 3rem; background: var(--primary-bg); background-image: var(--paper-texture); min-height: 100vh; }
+		.dashboard-layout { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 260px 1fr; gap: 1.25rem; }
+
+		/* Sidebar */
+        .side-nav { background: var(--card-bg); border: 2px solid var(--accent-clay); padding: 1rem; box-shadow: 4px 4px 8px rgba(79,59,43,0.2); height: fit-content; position: sticky; top: 6.5rem; z-index: 5; }
+		.side-profile { text-align: center; margin-bottom: 1rem; }
+		.side-avatar { width: 86px; height: 86px; border-radius: 8px; object-fit: cover; border: 2px solid var(--accent-clay); box-shadow: 2px 2px 6px rgba(79,59,43,0.25); }
+		.side-name { font-family: "Amatic SC", cursive; font-size: 1.6rem; margin-top: 0.4rem; }
+		.side-meta { color: var(--text-secondary); font-size: 0.95rem; }
+		.side-links { list-style: none; display: grid; gap: 0.25rem; }
+        .side-links li { border: 2px solid transparent; transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease; position: relative; }
+        .side-links li a { display: flex; align-items: center; gap: 0.6rem; padding: 0.55rem 0.6rem; color: inherit; text-decoration: none; }
+        .side-links li svg { width: 18px; height: 18px; color: var(--accent-clay); pointer-events: none; }
+        .side-links li:hover { background: var(--hover-bg); border-color: var(--accent-clay); transform: translateX(2px); }
+		.side-links li.active { background: rgba(201,123,61,0.08); border-color: var(--accent-clay); }
+        .side-links li::after { content: ''; position: absolute; right: 6px; width: 6px; height: 6px; border-right: 2px solid var(--accent-clay); border-bottom: 2px solid var(--accent-clay); transform: rotate(-45deg); opacity: 0; transition: opacity .2s; }
+        .side-links li:hover::after { opacity: .8; }
+		.side-footer { margin-top: 0.75rem; }
+
+		/* Content */
+		.content-area { display: grid; gap: 1rem; }
+		.dash-header .page-title { font-family: "Amatic SC", cursive; font-size: 3rem; line-height: 1.1; }
+		.dash-header .subtitle { color: var(--text-secondary); margin-top: 0.5rem; }
+		.header-actions { margin-top: 1rem; display: flex; gap: 0.75rem; flex-wrap: wrap; }
+		.action-link { background: var(--card-bg); border: 2px solid var(--accent-clay); padding: 0.6rem 0.9rem; text-decoration: none; color: var(--text-primary); font-weight: 600; box-shadow: 2px 2px 4px rgba(79,59,43,0.2); cursor: pointer; }
+		.action-link.alt { background: var(--accent-clay); color: #fff; border-color: var(--accent-walnut); }
+
+		.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+		.stat-card { background: var(--card-bg); border: 2px solid var(--accent-clay); display: flex; gap: 0.75rem; align-items: center; padding: 1rem; box-shadow: 4px 4px 8px rgba(79,59,43,0.2); }
+		.stat-icon { width: 44px; height: 44px; color: var(--accent-clay); display: grid; place-items: center; }
+		.stat-icon svg { width: 28px; height: 28px; stroke-width: 1.5; }
+		.stat-label { color: var(--text-secondary); font-size: 0.9rem; }
+		.stat-value { font-weight: 700; font-size: 1.4rem; }
+
+		.card { background: var(--card-bg); border: 2px solid var(--accent-clay); padding: 1.25rem; box-shadow: 4px 4px 8px rgba(79,59,43,0.2); }
+		.card:hover { transform: translateY(-2px); box-shadow: 6px 6px 12px rgba(79,59,43,0.25); transition: transform 0.18s ease, box-shadow 0.18s ease; }
+		.card-title { font-family: "Amatic SC", cursive; font-size: 1.8rem; margin-bottom: 0.75rem; }
+		.grid.two-col { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1rem; }
+		.overview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem 1rem; }
+		.overview-grid .full { grid-column: 1 / -1; }
+		.label { color: var(--text-secondary); font-size: 0.9rem; }
+		.value { font-weight: 600; }
+		.card-actions { margin-top: 0.75rem; }
+
+		.actions-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+		.action-btn { background: var(--primary-bg); border: 2px solid var(--border-color); padding: 0.8rem 1rem; cursor: pointer; font-weight: 700; transition: 0.2s; }
+		.action-btn:hover { background: var(--hover-bg); border-color: var(--accent-clay); }
+
+		.activity-list { list-style: none; }
+		.activity-item { padding: 0.6rem 0; border-bottom: 1px dashed var(--border-color); }
+		.activity-item:last-child { border-bottom: none; }
+
+		/* Wizard */
+		.wizard { position: relative; overflow: hidden; }
+		.wizard-header { display: flex; align-items: center; gap: 1rem; justify-content: space-between; flex-wrap: wrap; }
+		.progress { position: relative; flex: 0 0 260px; height: 10px; background: var(--primary-bg); border: 2px solid var(--border-color); box-shadow: inset 2px 2px 0 rgba(79,59,43,0.1); }
+		.progress-bar { height: 100%; background: var(--accent-clay); width: 0; transition: width 500ms ease; box-shadow: 2px 0 0 var(--accent-walnut) inset; }
+		.progress-text { position: absolute; right: 8px; top: -28px; font-weight: 700; font-size: 0.95rem; color: var(--text-primary); }
+		.steps-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.6rem; margin-top: 0.9rem; }
+		.steps-list li { display: flex; align-items: center; gap: 0.6rem; border: 2px dashed var(--border-color); padding: 0.6rem 0.75rem; background: var(--card-bg); }
+		.steps-list li.completed { border-style: solid; border-color: var(--accent-clay); background: rgba(201,123,61,0.06); }
+		.step-check { width: 18px; height: 18px; border: 2px solid var(--border-color); background: var(--primary-bg); display: grid; place-items: center; transition: all 0.2s ease; }
+		.steps-list li.completed .step-check { background: var(--accent-clay); border-color: var(--accent-walnut); }
+		.steps-list li .label { font-weight: 600; }
+		.wizard-actions { margin-top: 0.75rem; display: flex; align-items: center; gap: 0.75rem; }
+		.pulse { animation: pulse 1.2s ease-in-out infinite; }
+		.hint { color: var(--text-secondary); }
+
+		/* Paper Board Layout */
+		.board { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; align-items: start; }
+        .note-card { position: relative; background: var(--card-bg); border: 2px dashed var(--border-color); padding: 1rem; box-shadow: 6px 6px 12px rgba(79,59,43,0.2); transform: rotate(-0.5deg); transition: transform .2s ease, box-shadow .2s ease; }
+        .note-card:hover { transform: rotate(0deg) translateY(-4px); box-shadow: 10px 10px 20px rgba(79,59,43,0.25); }
+        .note-card .tape { position: absolute; top: -8px; left: 40%; width: 60px; height: 18px; background: var(--accent-parchment); opacity: 0.8; transform: rotate(3deg); box-shadow: 0 2px 4px rgba(0,0,0,0.1); pointer-events: none; }
+        .note-card .pin { position: absolute; top: -10px; left: 10px; width: 14px; height: 14px; background: var(--accent-clay); border-radius: 50%; box-shadow: 0 2px 4px rgba(0,0,0,0.2); pointer-events: none; }
+		.note-card.large { grid-column: span 1; }
+		.note-card.wide { grid-column: span 2; }
+		.note-title { font-family: "Amatic SC", cursive; font-size: 1.6rem; margin-bottom: 0.5rem; }
+		.note-header { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+		.notes-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .75rem; margin-top: .6rem; }
+		.note-item { position: relative; background: var(--primary-bg); border: 2px dashed var(--border-color); padding: .6rem .6rem .9rem; min-height: 120px; box-shadow: 4px 4px 8px rgba(79,59,43,0.2); transform: rotate(-1deg); animation: fadeIn .3s ease-out; }
+		.note-item .pin { position: absolute; top: -8px; right: 14px; width: 12px; height: 12px; background: var(--accent-clay); border-radius: 50%; }
+		.note-text { white-space: pre-wrap; }
+		.note-actions { position: absolute; bottom: 6px; right: 6px; display: flex; gap: .4rem; }
+		.note-btn { background: transparent; border: 0; cursor: pointer; color: var(--text-secondary); font-weight: 700; }
+		.mini-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+		.mini { background: var(--primary-bg); border: 2px solid var(--border-color); padding: 0.6rem; }
+		.mini-label { color: var(--text-secondary); font-size: 0.85rem; }
+		.mini-value { font-weight: 700; font-size: 1.2rem; }
+
+		@media (max-width: 1024px) { .dashboard-layout { grid-template-columns: 1fr; } .side-nav { position: static; } }
+		@media (max-width: 960px) { .grid.two-col { grid-template-columns: 1fr; } }
+
+		/* Smooth load-in animations using existing keyframes */
+		[data-animate] { opacity: 0; transform: translateY(12px); }
+		@keyframes pulse { 0%,100% { transform: translateY(0) scale(1);} 50% { transform: translateY(-2px) scale(1.01);} }
+
+		/* Skeleton shimmer */
+		.skeleton { position: relative; color: transparent; background: linear-gradient(90deg, rgba(214,198,161,0.25) 25%, rgba(214,198,161,0.45) 37%, rgba(214,198,161,0.25) 63%); background-size: 400% 100%; animation: shimmer 1.2s ease-in-out infinite; border-radius: 4px; }
+		@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+		/* Modal */
+		.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.25); display: none; align-items: center; justify-content: center; padding: 1rem; z-index: 2000; animation: fadeIn 0.2s ease-out; }
+		.modal-overlay.open { display: flex; }
+		.modal { width: 100%; max-width: 640px; background: var(--card-bg); border: 2px solid var(--accent-clay); box-shadow: 10px 10px 30px rgba(79,59,43,0.25); padding: 1rem 1rem 0.75rem; position: relative; animation: slideUp 0.25s ease-out; }
+		.modal-title { font-family: "Amatic SC", cursive; font-size: 2rem; margin-right: 2rem; }
+		.modal-close { position: absolute; right: 8px; top: 6px; background: transparent; border: 0; font-size: 1.6rem; line-height: 1; cursor: pointer; color: var(--text-secondary); }
+		.modal-stepper { display: flex; align-items: center; gap: 8px; margin: 0.4rem 0 0.8rem; }
+		.step-dot { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--accent-clay); display: grid; place-items: center; font-weight: 700; background: var(--primary-bg); color: var(--text-primary); }
+		.step-dot.active { background: var(--accent-clay); color: #fff; border-color: var(--accent-walnut); }
+		.step-line { flex: 1; height: 2px; background: var(--border-color); }
+		.modal-body { max-height: 60vh; overflow: auto; padding-right: 2px; }
+		.modal-footer { display: flex; gap: 0.5rem; justify-content: flex-end; padding-top: 0.75rem; border-top: 2px solid var(--border-color); }
+		.wizard-btn { background: var(--primary-bg); border: 2px solid var(--border-color); padding: 0.6rem 0.9rem; font-weight: 700; cursor: pointer; }
+		.wizard-btn.primary { background: var(--accent-clay); color: #fff; border-color: var(--accent-walnut); }
+		.wizard-btn.link { background: transparent; border: 0; color: var(--text-secondary); text-decoration: underline; }
+		.modal-error { color: #d32f2f; font-size: 0.9rem; min-height: 1.2rem; }
+
+		/* Uploader */
+		.uploader { border: 2px dashed var(--border-color); padding: 0.75rem; background: var(--primary-bg); }
+		.upload-drop { display: grid; grid-template-columns: 70px 1fr; gap: 0.75rem; align-items: center; }
+		.upload-preview { width: 70px; height: 70px; border-radius: 8px; background-size: cover; background-position: center; border: 2px solid var(--accent-clay); box-shadow: 2px 2px 6px rgba(79,59,43,0.2); }
+		.upload-btn { background: var(--accent-clay); border: 2px solid var(--accent-walnut); color: #fff; padding: 0.3rem 0.6rem; cursor: pointer; }
+		.upload-text { color: var(--text-secondary); }
+	</style>
+
+	<script>
+		(function(){
+			const token = localStorage.getItem('token');
+			const cachedName = localStorage.getItem('name');
+			const wasProfileComplete = localStorage.getItem('nk_profile_complete') === '1';
+			const wasWizardDismissed = localStorage.getItem('nk_wizard_dismissed') === '1';
+			if (!token) { window.location.href = 'seller.html'; return; }
+
+			function showToast(message){
+				const toast = document.getElementById('toast');
+				const msg = document.getElementById('toastMsg');
+				const check = document.querySelector('#toastCheck path');
+				msg.textContent = message;
+				toast.style.display = 'flex';
+				toast.style.animation = 'toastIn 250ms ease-out forwards';
+				check.style.animation = 'drawCheck 600ms ease forwards';
+				setTimeout(() => {
+					toast.style.animation = 'toastOut 250ms ease-in forwards';
+					setTimeout(() => { toast.style.display = 'none'; check.style.animation = 'none'; check.style.strokeDashoffset = 0; }, 240);
+				}, 1100);
+			}
+
+			function animateIn(){
+				const els = Array.from(document.querySelectorAll('[data-animate]'));
+				els.forEach((el, i) => {
+					el.style.animation = `fadeIn 0.6s ease-out ${150 + i*120}ms forwards`;
+				});
+			}
+
+			function renderSteps(user, profile){
+				const steps = [
+					{ key: 'name', label: 'Basic info', complete: !!(user.name) },
+					{ key: 'location', label: 'Location', complete: !!(user.location) },
+					{ key: 'profile_image', label: 'Profile image', complete: !!(user.profile_image) },
+					{ key: 'shop_name', label: 'Shop name', complete: !!(profile.shop_name) },
+					{ key: 'artisan_type', label: 'Artisan type', complete: !!(profile.artisan_type) },
+					{ key: 'skills', label: 'Skills', complete: !!(profile.skills) },
+					{ key: 'bio', label: 'Bio', complete: !!(profile.bio) },
+				];
+				const completed = steps.filter(s => s.complete).length;
+				const pct = Math.round((completed / steps.length) * 100);
+				document.getElementById('profileProgressBar').style.width = pct + '%';
+				document.getElementById('profileProgressText').textContent = pct + '%';
+				const ul = document.getElementById('profileSteps');
+				ul.innerHTML = '';
+				steps.forEach(s => {
+					const li = document.createElement('li');
+					if (s.complete) li.classList.add('completed');
+					li.innerHTML = `<span class="step-check">${s.complete ? '✓' : ''}</span><span class="label">${s.label}</span>`;
+					ul.appendChild(li);
+				});
+				const next = steps.find(s => !s.complete);
+				const cta = document.getElementById('nextStepCta');
+				cta.textContent = next ? `Add ${next.label}` : 'Profile complete!';
+				cta.href = 'profile_setup.html';
+				if (!next) { cta.classList.remove('pulse'); showToast('🎉 Profile complete!'); }
+			}
+
+			let currentStep = 1;
+			const totalSteps = 2;
+			function setStep(n){
+				currentStep = Math.max(1, Math.min(totalSteps, n));
+				// panels
+				document.querySelectorAll('.modal-step').forEach(el => {
+					el.hidden = (Number(el.getAttribute('data-step')) !== currentStep);
+				});
+				// dots
+				document.querySelectorAll('[data-step-dot]').forEach(el => {
+					el.classList.toggle('active', Number(el.getAttribute('data-step-dot')) <= currentStep);
+				});
+				// buttons
+				document.getElementById('modalBack').disabled = currentStep === 1;
+				document.getElementById('modalNext').textContent = currentStep === totalSteps ? 'Finish' : 'Save & Continue';
+			}
+
+			function openWizard(){ document.getElementById('profileModal').classList.add('open'); setStep(currentStep); }
+			function closeWizard(){ document.getElementById('profileModal').classList.remove('open'); }
+
+            async function loadMe(){
+				try {
+					const res = await fetch('http://localhost:3000/me', { headers: { 'Authorization': `Bearer ${token}` } });
+					const data = await res.json();
+					const user = data.user || {};
+					const profile = data.artisan_profile || {};
+
+					if ((user.role || '').toLowerCase() !== 'artisan') {
+						window.location.href = 'seller.html';
+						return;
+					}
+
+					// Populate names and roles in multiple spots
+                    let displayName = user.name && user.name.trim() ? user.name.trim() : '';
+                    if (!displayName && cachedName) displayName = cachedName;
+                    if (!displayName) displayName = user.email || 'Seller';
+					document.getElementById('sellerName').textContent = displayName;
+					document.getElementById('sidebarName').textContent = displayName;
+					document.getElementById('sidebarRole').textContent = (user.role || 'Artisan');
+					const avatar = user.profile_image && user.profile_image.trim() ? user.profile_image.trim() : 'assets/artisan.jpg';
+					document.getElementById('sidebarAvatar').src = avatar;
+                    // Fill overview and remove skeletons
+                    const elShop = document.getElementById('shopName'); elShop.classList.remove('skeleton'); elShop.textContent = profile.shop_name || '—';
+                    const elType = document.getElementById('artisanType'); elType.classList.remove('skeleton'); elType.textContent = profile.artisan_type || '—';
+                    const elSkills = document.getElementById('skills'); elSkills.classList.remove('skeleton'); elSkills.textContent = profile.skills || '—';
+                    const elBio = document.getElementById('bio'); elBio.classList.remove('skeleton'); elBio.textContent = profile.bio || '—';
+                    // Stats and skeleton removal
+                    const sO = document.getElementById('statOrders'); sO.classList.remove('skeleton'); sO.textContent = 0;
+                    const sP = document.getElementById('statProducts'); sP.classList.remove('skeleton'); sP.textContent = 0;
+                    const sR = document.getElementById('statRating'); sR.classList.remove('skeleton'); sR.textContent = (profile.rating ?? '—');
+					// Steps
+					renderSteps(user, profile);
+					// Prefill modal
+					document.getElementById('m_name').value = user.name || '';
+					document.getElementById('m_location').value = user.location || '';
+					document.getElementById('m_profile_image').value = user.profile_image || '';
+					document.getElementById('m_profile_preview').style.backgroundImage = `url('${user.profile_image || 'assets/artisan.jpg'}')`;
+					document.getElementById('m_phone').value = user.phone || '';
+					document.getElementById('m_artisan_type').value = profile.artisan_type || '';
+					document.getElementById('m_shop_name').value = profile.shop_name || '';
+					document.getElementById('m_skills').value = profile.skills || '';
+					document.getElementById('m_bio').value = profile.bio || '';
+					// Determine completion
+					const isComplete = !!(user.name && user.location && profile.shop_name && profile.artisan_type && profile.skills && profile.bio);
+					// Persist completion flag
+					if (isComplete) {
+						localStorage.setItem('nk_profile_complete', '1');
+					} else {
+						localStorage.removeItem('nk_profile_complete');
+					}
+					// Show wizard only if incomplete and not previously completed or dismissed
+					if (!isComplete && !wasProfileComplete && !wasWizardDismissed) { openWizard(); }
+				} catch (e) {
+					console.error(e);
+				}
+			}
+
+			document.getElementById('logout').addEventListener('click', function(){
+				localStorage.removeItem('token');
+				localStorage.removeItem('nk_profile_complete');
+				window.location.href = 'seller.html';
+			});
+
+			// Modal events
+			document.getElementById('modalBack').addEventListener('click', () => setStep(currentStep-1));
+			document.getElementById('modalClose').addEventListener('click', () => { localStorage.setItem('nk_wizard_dismissed','1'); closeWizard(); });
+			document.getElementById('modalSkip').addEventListener('click', () => { localStorage.setItem('nk_wizard_dismissed','1'); closeWizard(); });
+			document.getElementById('modalNext').addEventListener('click', async function(){
+				if (currentStep === 1) {
+					const payload = {
+						name: document.getElementById('m_name').value.trim(),
+						location: document.getElementById('m_location').value.trim(),
+						profile_image: document.getElementById('m_profile_image').value.trim(),
+						phone: document.getElementById('m_phone').value.trim(),
+					};
+					if (!payload.name || !payload.location) {
+						document.getElementById('m_step1_error').textContent = 'Name and location are required';
+						return;
+					}
+					this.disabled = true; this.textContent = 'Saving…';
+					try {
+						const res = await fetch('http://localhost:3000/me', { method: 'PUT', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` }, body: JSON.stringify(payload) });
+						if (!res.ok) { const d = await res.json(); throw new Error(d.message || 'Save failed'); }
+						showToast('Saved');
+						document.getElementById('m_step1_error').textContent = '';
+						setStep(2);
+					} catch (err){
+						document.getElementById('m_step1_error').textContent = err.message;
+					} finally { this.disabled = false; this.textContent = 'Save & Continue'; }
+				} else {
+					const payload = {
+						artisan_type: document.getElementById('m_artisan_type').value.trim(),
+						shop_name: document.getElementById('m_shop_name').value.trim(),
+						skills: document.getElementById('m_skills').value.trim(),
+						bio: document.getElementById('m_bio').value.trim(),
+					};
+					if (!payload.shop_name || !payload.artisan_type) {
+						document.getElementById('m_step2_error').textContent = 'Shop name and artisan type are required';
+						return;
+					}
+					this.disabled = true; this.textContent = 'Saving…';
+					try {
+						const res = await fetch('http://localhost:3000/artisan/profile', { method: 'PUT', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` }, body: JSON.stringify(payload) });
+						if (!res.ok) { const d = await res.json(); throw new Error(d.message || 'Save failed'); }
+						showToast('Profile complete');
+						localStorage.setItem('nk_profile_complete', '1');
+						localStorage.setItem('nk_wizard_dismissed','1');
+						document.getElementById('m_step2_error').textContent = '';
+						closeWizard();
+						loadMe();
+					} catch (err){
+						document.getElementById('m_step2_error').textContent = err.message;
+					} finally { this.disabled = false; this.textContent = 'Finish'; }
+				}
+			});
+
+			// Open wizard from CTA in card
+            document.getElementById('nextStepCta').addEventListener('click', function(e){ e.preventDefault(); openWizard(); });
+            document.getElementById('openWizardFromEdit').addEventListener('click', function(e){ e.preventDefault(); openWizard(); });
+
+			// Side navigation behavior
+            document.querySelectorAll('.side-links li').forEach(li => {
+				li.addEventListener('click', function(){
+					document.querySelectorAll('.side-links li').forEach(n => n.classList.remove('active'));
+					this.classList.add('active');
+                    const href = this.getAttribute('data-href');
+                    const target = this.getAttribute('data-target');
+                    if (href) { window.location.href = href; return; }
+                    if (target) { const el = document.querySelector(target); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+				});
+			});
+
+			document.getElementById('ctaCreateProduct').addEventListener('click', () => showToast('Product creator coming soon'));
+
+			// Uploader interactions (local preview)
+			const fileInput = document.getElementById('m_profile_image_file');
+			const pickBtn = document.getElementById('pickImage');
+			const drop = document.getElementById('uploadDrop');
+			const previewEl = document.getElementById('m_profile_preview');
+			pickBtn.addEventListener('click', () => fileInput.click());
+			fileInput.addEventListener('change', handleFiles);
+			drop.addEventListener('dragover', (e)=>{ e.preventDefault(); drop.style.borderColor = 'var(--accent-clay)'; });
+			drop.addEventListener('dragleave', ()=>{ drop.style.borderColor = 'var(--border-color)'; });
+			drop.addEventListener('drop', (e)=>{ e.preventDefault(); drop.style.borderColor = 'var(--border-color)'; const files = e.dataTransfer.files; if (files && files[0]) { setPreview(files[0]); } });
+			function handleFiles(){ if (this.files && this.files[0]) setPreview(this.files[0]); }
+			function setPreview(file){
+				if (!file.type.startsWith('image/')) { showToast('Please select an image'); return; }
+				const reader = new FileReader();
+				reader.onload = function(ev){
+					previewEl.style.backgroundImage = `url('${ev.target.result}')`;
+					// In real app, upload and set URL from storage. For now, store data URL
+					document.getElementById('m_profile_image').value = ev.target.result;
+				};
+				reader.readAsDataURL(file);
+			}
+
+			// Notes persistence (localStorage by user id)
+			function getNotesKey(user){ return `nk_notes_${user.user_id || user.id || 'me'}`; }
+			function renderNotes(user){
+				const board = document.getElementById('notesBoard');
+				if (!board) return;
+				const notes = JSON.parse(localStorage.getItem(getNotesKey(user)) || '[]');
+				board.innerHTML = '';
+				notes.forEach((txt, idx) => {
+					const card = document.createElement('div');
+					card.className = 'note-item';
+					card.innerHTML = `<div class="pin"></div><div class="note-text"></div><div class="note-actions"><button class="note-btn" data-edit="${idx}">Edit</button><button class="note-btn" data-del="${idx}">Delete</button></div>`;
+					card.querySelector('.note-text').textContent = txt;
+					board.appendChild(card);
+				});
+				board.querySelectorAll('[data-edit]').forEach(btn=>btn.addEventListener('click', function(){ editNote(user, Number(this.getAttribute('data-edit'))); }));
+				board.querySelectorAll('[data-del]').forEach(btn=>btn.addEventListener('click', function(){ deleteNote(user, Number(this.getAttribute('data-del'))); }));
+			}
+			function addNote(user){
+				const text = prompt('Write your note');
+				if (!text || !text.trim()) return;
+				const key = getNotesKey(user);
+				const notes = JSON.parse(localStorage.getItem(key) || '[]');
+				notes.unshift(text.trim());
+				localStorage.setItem(key, JSON.stringify(notes));
+				renderNotes(user);
+			}
+			function editNote(user, idx){
+				const key = getNotesKey(user);
+				const notes = JSON.parse(localStorage.getItem(key) || '[]');
+				const next = prompt('Edit note', notes[idx] || '');
+				if (next === null) return;
+				notes[idx] = (next || '').trim();
+				localStorage.setItem(key, JSON.stringify(notes));
+				renderNotes(user);
+			}
+			function deleteNote(user, idx){
+				const key = getNotesKey(user);
+				const notes = JSON.parse(localStorage.getItem(key) || '[]');
+				notes.splice(idx,1);
+				localStorage.setItem(key, JSON.stringify(notes));
+				renderNotes(user);
+			}
+
+			// Start
+			animateIn();
+			loadMe();
+		})();
+	</script>
+	<script>
+		(function(){
+			document.addEventListener('keydown', function(e){ if(e.altKey && e.shiftKey && e.code==='KeyV'){ e.preventDefault(); window.location.href='seller_voice_welcome.html'; }});
+		})();
+	</script>
+</body>
+</html>
+
+

@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages - Buyer - NammaKart</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=DM+Sans:wght@300;400;500;600&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Complete standalone styles with NammaKart theme */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --primary-bg: #fef9f4;
+            --secondary-bg: #d6c6a1;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --text-primary: #4f3b2b;
+            --text-secondary: #6b5b4b;
+            --text-light: #ffffff;
+            --accent-clay: #c97b3d;
+            --accent-walnut: #4f3b2b;
+            --accent-parchment: #d6c6a1;
+            --accent-terracotta: #b8653a;
+            --border-color: rgba(79, 59, 43, 0.2);
+            --hover-bg: rgba(201, 123, 61, 0.1);
+            --sidebar-bg: rgba(249, 245, 238, 0.95);
+            --paper-texture: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d6c6a1' fill-opacity='0.1'%3E%3Ccircle cx='7' cy='7' r='1'/%3E%3Ccircle cx='53' cy='53' r='1'/%3E%3Ccircle cx='23' cy='43' r='1'/%3E%3Ccircle cx='37' cy='17' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        body {
+            font-family: "DM Sans", sans-serif;
+            background: var(--primary-bg);
+            background-image: var(--paper-texture), linear-gradient(45deg, rgba(214, 198, 161, 0.05) 25%, transparent 25%),
+                linear-gradient(-45deg, rgba(214, 198, 161, 0.05) 25%, transparent 25%);
+            background-size: 60px 60px, 20px 20px, 20px 20px;
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        
+        /* Navigation */
+        .navbar {
+            background: var(--primary-bg);
+            background-image: var(--paper-texture), linear-gradient(45deg, rgba(214, 198, 161, 0.05) 25%, transparent 25%),
+                linear-gradient(-45deg, rgba(214, 198, 161, 0.05) 25%, transparent 25%);
+            background-size: 60px 60px, 20px 20px, 20px 20px;
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: none;
+            transition: transform 0.25s ease;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .nav-logo a {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+        
+        .logo-image {
+            height: 40px;
+            width: auto;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .logo-image:hover {
+            transform: scale(1.05);
+            filter: brightness(1.1);
+        }
+        
+        .logo-text {
+            font-family: "Amatic SC", cursive;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #4f3b2b, #c97b3d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+        
+        .logo-text::after {
+            content: "";
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='3' viewBox='0 0 100 3' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,1.5 Q25,0.5 50,1.5 T100,1.5' stroke='%23c97b3d' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+            background-size: 100% 100%;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .nav-link {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: "";
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='2' viewBox='0 0 100 2' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,1 Q25,0.5 50,1 T100,1' stroke='%23c97b3d' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+            background-size: 100% 100%;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .nav-link {
+            color: #4f3b2b;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        /* Main layout */
+        .dashboard-page {
+            padding: 7rem 2rem 3rem;
+            background: var(--primary-bg);
+            background-image: var(--paper-texture);
+            min-height: 100vh;
+        }
+        
+        .dashboard-layout {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 1.25rem;
+        }
+        
+        /* Sidebar */
+        .side-nav {
+            background: var(--card-bg);
+            border: 2px solid var(--accent-clay);
+            padding: 1rem;
+            box-shadow: 4px 4px 8px rgba(79,59,43,0.2);
+            height: fit-content;
+            position: sticky;
+            top: 6.5rem;
+            z-index: 5;
+        }
+        
+        .side-profile {
+            text-align: center;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px dashed var(--border-color);
+        }
+        
+        .side-avatar {
+            width: 86px;
+            height: 86px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 2px solid var(--accent-clay);
+            box-shadow: 2px 2px 6px rgba(79,59,43,0.25);
+        }
+        
+        .side-name {
+            font-family: "Amatic SC", cursive;
+            font-size: 1.6rem;
+            margin: 0.4rem 0 0.2rem;
+            color: var(--text-primary);
+        }
+        
+        .side-meta {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        
+        .side-links {
+            list-style: none;
+            display: grid;
+            gap: 0.25rem;
+        }
+        
+        .side-links li {
+            border: 2px solid transparent;
+            transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+            position: relative;
+        }
+        
+        .side-links li a {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.55rem 0.6rem;
+            color: inherit;
+            text-decoration: none;
+        }
+        
+        .side-links li svg {
+            width: 18px;
+            height: 18px;
+            color: var(--accent-clay);
+            pointer-events: none;
+        }
+        
+        .side-links li:hover {
+            background: var(--hover-bg);
+            border-color: var(--accent-clay);
+            transform: translateX(2px);
+        }
+        
+        .side-links li.active {
+            background: rgba(201,123,61,0.08);
+            border-color: var(--accent-clay);
+        }
+        
+        .side-links li::after {
+            content: '';
+            position: absolute;
+            right: 6px;
+            width: 6px;
+            height: 6px;
+            border-right: 2px solid var(--accent-clay);
+            border-bottom: 2px solid var(--accent-clay);
+            transform: rotate(-45deg);
+            opacity: 0;
+            transition: opacity .2s;
+        }
+        
+        .side-links li:hover::after {
+            opacity: .8;
+        }
+        
+        /* Content area */
+        .content-area {
+            min-width: 0;
+        }
+        
+        .dash-header {
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+            margin-top: 0.5rem;
+        }
+        
+        .action-link {
+            display: inline-flex;
+            align-items: center;
+            background: var(--card-bg);
+            border: 2px solid var(--accent-clay);
+            padding: 0.5rem 0.85rem;
+            box-shadow: 2px 2px 4px rgba(79,59,43,0.2);
+            cursor: pointer;
+            font-weight: 600;
+            font-family: "DM Sans", sans-serif;
+            font-size: 0.9rem;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            border-radius: 4px;
+        }
+        
+        .action-link:hover {
+            transform: translateY(-1px);
+            box-shadow: 3px 3px 6px rgba(79,59,43,0.25);
+        }
+        
+        .action-link.alt {
+            background: var(--accent-clay);
+            color: var(--text-light);
+            border-color: var(--accent-walnut);
+        }
+        
+        .page-title {
+            font-family: "Amatic SC", cursive;
+            font-size: 3rem;
+            line-height: 1.1;
+            margin-bottom: 0.5rem;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #4f3b2b, #c97b3d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: inline-block;
+        }
+        
+        .subtitle {
+            color: var(--text-secondary);
+            font-family: "Caveat", cursive;
+            font-size: 1.3rem;
+        }
+        
+        /* Message board with paper note style */
+        .board {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1rem;
+            align-items: start;
+        }
+        
+        .note-card {
+            position: relative;
+            background: var(--card-bg);
+            border: 2px dashed var(--border-color);
+            padding: 1rem;
+            box-shadow: 6px 6px 12px rgba(79,59,43,0.2);
+            transform: rotate(-0.5deg);
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+        
+        .note-card:hover {
+            transform: rotate(0deg) translateY(-4px);
+            box-shadow: 10px 10px 20px rgba(79,59,43,0.25);
+        }
+        
+        .note-card.wide {
+            grid-column: span 1;
+        }
+        
+        .note-title {
+            font-family: "Amatic SC", cursive;
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+        
+        .tape {
+            position: absolute;
+            top: -8px;
+            left: 40%;
+            width: 60px;
+            height: 18px;
+            background: var(--accent-parchment);
+            opacity: 0.8;
+            transform: rotate(3deg);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            pointer-events: none;
+        }
+        
+        .pin {
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            width: 14px;
+            height: 14px;
+            background: var(--accent-clay);
+            border-radius: 50%;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            pointer-events: none;
+        }
+        
+        /* Chat interface with NammaKart styling */
+        .chat {
+            background: var(--card-bg);
+            border: 2px dashed var(--border-color);
+            border-radius: 8px;
+            padding: 0;
+            min-height: 300px;
+            max-height: 55vh;
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 0.5rem;
+            box-shadow: 6px 6px 12px rgba(79,59,43,0.2);
+            transform: rotate(0.5deg);
+            position: relative;
+        }
+        
+        .chat::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            right: 20px;
+            width: 60px;
+            height: 18px;
+            background: var(--accent-parchment);
+            opacity: 0.8;
+            transform: rotate(-3deg);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            pointer-events: none;
+        }
+        
+        .chat-messages-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+            background: linear-gradient(45deg, 
+                rgba(249,245,238,0.8) 25%, 
+                transparent 25%, 
+                transparent 75%, 
+                rgba(249,245,238,0.8) 75%), 
+                linear-gradient(45deg, 
+                rgba(249,245,238,0.8) 25%, 
+                transparent 25%, 
+                transparent 75%, 
+                rgba(249,245,238,0.8) 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+        }
+        
+        .msg {
+            max-width: 72%;
+            padding: 0.7rem 1rem;
+            margin-bottom: 0.8rem;
+            border-radius: 18px;
+            position: relative;
+            font-family: "DM Sans", sans-serif;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            box-shadow: 2px 2px 6px rgba(79,59,43,0.15);
+            word-wrap: break-word;
+        }
+        
+        .msg.me {
+            align-self: flex-end;
+            background: var(--accent-clay);
+            color: var(--text-light);
+            border: 1px solid var(--accent-terracotta);
+            margin-left: auto;
+        }
+        
+        .msg.them {
+            align-self: flex-start;
+            background: var(--card-bg);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            margin-right: auto;
+        }
+        
+        .chat-compose {
+            border-top: 2px solid var(--border-color);
+            padding: 1rem;
+            background: var(--sidebar-bg);
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+        
+        .form-input {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            border: 2px dashed var(--border-color);
+            border-radius: 25px;
+            background: var(--card-bg);
+            color: var(--text-primary);
+            font-family: "DM Sans", sans-serif;
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            border-color: var(--accent-clay);
+            box-shadow: 0 0 0 3px rgba(201,123,61,0.1);
+            transform: scale(1.02);
+        }
+        
+        .cta-btn {
+            background: var(--accent-clay);
+            color: var(--text-light);
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 3px 3px 8px rgba(79,59,43,0.2);
+        }
+        
+        .cta-btn:hover {
+            background: var(--accent-terracotta);
+            transform: scale(1.1);
+            box-shadow: 4px 4px 12px rgba(79,59,43,0.3);
+        }
+        
+        .tip-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.4;
+            font-family: "Caveat", cursive;
+        }
+        
+        #chatStatus {
+            margin: 0.4rem 0 0;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-family: "Caveat", cursive;
+        }
+    </style>
+</head>
+<body>
+   <nav class="navbar">
+		<div class="nav-container">
+			<div class="nav-logo">
+				<a href="index.html">
+					<img src="assets/logo.png?height=40&width=120&text=NammaKart+Logo" alt="NammaKart Logo" class="logo-image" />
+					<h2 class="logo-text">NammaKart</h2>
+				</a>
+			</div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="buyer.html" class="nav-link">Buyer</a>
+                <a href="enterprise.html" class="nav-link">Enterprise</a>
+                <a href="buyer_cart.html" class="nav-link">Cart</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="dashboard-page">
+        <div class="dashboard-layout">
+            <aside class="side-nav">
+                <div class="side-profile">
+                    <img id="sidebarAvatar" class="side-avatar" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiBmaWxsPSIjYzk3YjNkIi8+CjxjaXJjbGUgY3g9IjMwIiBjeT0iMjAiIHI9IjgiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0xMCA0NUMxMCAzNyAxOCAzMCAzMCAzMFM1MCAzNyA1MCA0NSIgZmlsbD0id2hpdGUiLz4KPC9zdmc+" alt="Profile" />
+                    <h3 id="sidebarName" class="side-name">Buyer</h3>
+                    <p class="side-meta"><span id="sidebarRole">Guest</span></p>
+                </div>
+                <ul class="side-links">
+                    <li><a href="buyer_dashboard.html">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                        <span>Overview</span>
+                    </a></li>
+                    <li><a href="buyer_products.html">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 16V8a2 2 0 0 0-1.2-1.8l-6-3a2 2 0 0 0-1.8 0l-6 3A2 2 0 0 0 4 8v8a2 2 0 0 0 1.1 1.8l6 3a2 2 0 0 0 1.8 0l6-3A2 2 0 0 0 21 16Z"/></svg>
+                        <span>Products</span>
+                    </a></li>
+                    <li><a href="buyer_orders.html">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                        <span>Orders</span>
+                    </a></li>
+                    <li class="active"><a href="buyer_messages.html">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a4 4 0 0 1-4 4H7l-4 4V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/></svg>
+                        <span>Messages</span>
+                    </a></li>
+                    <li><a href="buyer_settings.html">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/></svg>
+                        <span>Settings</span>
+                    </a></li>
+                </ul>
+            </aside>
+
+            <section class="content-area">
+                <section class="dash-header">
+                    <div>
+                        <h1 class="page-title"><span class="gradient-text">Messages</span></h1>
+                        <p class="subtitle">Your conversations with artisans</p>
+                    </div>
+                    <div class="header-actions">
+                        <a class="action-link" href="buyer_cart.html">My Cart</a>
+                        <button id="logout" class="action-link alt">Logout</button>
+                    </div>
+                </section>
+
+                <div class="board">
+                    <div class="note-card wide">
+                        <div class="tape"></div>
+                        <h3 class="note-title">💬 Live Chat</h3>
+                        <div id="chat" class="chat">
+                            <div class="chat-messages-area">
+                                <div class="msg them">
+                                    <div>Hello! I'm interested in your handwoven textiles. Do you have any natural dye options available?</div>
+                                </div>
+                                <div class="msg me">
+                                    <div>Yes! We have beautiful indigo and turmeric dyed fabrics. I can show you our latest collection.</div>
+                                </div>
+                                <div class="msg them">
+                                    <div>That sounds perfect! What are the price ranges?</div>
+                                </div>
+                                <div class="msg me">
+                                    <div>Prices range from ₹800-2500 depending on the complexity and size. Would you like me to send some photos?</div>
+                                </div>
+                            </div>
+                            <div class="chat-compose">
+                                <input id="chatInput" 
+                                       class="form-input" 
+                                       type="text" 
+                                       placeholder="Type your message..." 
+                                       onkeypress="handleKeyPress(event)">
+                                <button id="sendBtn" class="cta-btn" title="Send message">➤</button>
+                            </div>
+                        </div>
+                        <p id="chatStatus">Connected • Last seen 2 minutes ago</p>
+                    </div>
+
+                    <div class="note-card">
+                        <div class="pin"></div>
+                        <h3 class="note-title">Tips</h3>
+                        <p class="tip-desc">Ask details like size, material, and delivery timelines. Your messages are saved locally and will sync when you log in.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        console.log('Standalone buyer messages page loaded with NammaKart theme');
+        
+        // Check authentication - redirect if no token
+        (function() {
+            const token = localStorage.getItem('token');
+            if (!token) {
+                window.location.href = 'buyer.html';
+                return;
+            }
+        })();
+        
+        function scrollChatToBottom() {
+            const chatMessages = document.querySelector('.chat-messages-area');
+            if (chatMessages) {
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+        }
+
+        function renderChat() {
+            const chatMessages = document.querySelector('.chat-messages-area');
+            const mine = JSON.parse(localStorage.getItem('nk_buyer_chat') || '[]');
+            
+            // Remove old user messages but keep sample messages
+            chatMessages.querySelectorAll('.msg.me').forEach(el => {
+                if (el.textContent.startsWith('You:')) {
+                    el.remove();
+                }
+            });
+            
+            // Add user messages
+            mine.forEach(m => {
+                const msgDiv = document.createElement('div');
+                msgDiv.className = 'msg me';
+                const msgContent = document.createElement('div');
+                msgContent.textContent = m;
+                msgDiv.appendChild(msgContent);
+                chatMessages.appendChild(msgDiv);
+            });
+            
+            scrollChatToBottom();
+        }
+
+        // Send button click
+        document.getElementById('sendBtn').addEventListener('click', function() {
+            const input = document.getElementById('chatInput');
+            const val = input.value.trim();
+            if (!val) return;
+            
+            const mine = JSON.parse(localStorage.getItem('nk_buyer_chat') || '[]');
+            mine.push(val);
+            localStorage.setItem('nk_buyer_chat', JSON.stringify(mine));
+            input.value = '';
+            
+            // Update status
+            const status = document.getElementById('chatStatus');
+            if (status) {
+                status.textContent = 'Message sent • Online';
+                setTimeout(() => {
+                    status.textContent = 'Connected • Last seen just now';
+                }, 2000);
+            }
+            
+            renderChat();
+        });
+
+        // Enter key to send
+        document.getElementById('chatInput').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                document.getElementById('sendBtn').click();
+            }
+        });
+
+        // Load user data from authentication API
+        async function loadMe() {
+            try {
+                const token = localStorage.getItem('token');
+                if (!token) {
+                    window.location.href = 'buyer.html';
+                    return;
+                }
+                
+                const res = await fetch('http://localhost:3000/me', { 
+                    headers: { 'Authorization': `Bearer ${token}` } 
+                });
+                
+                if (!res.ok) {
+                    // Token might be invalid, redirect to login
+                    localStorage.removeItem('token');
+                    window.location.href = 'buyer.html';
+                    return;
+                }
+                
+                const data = await res.json();
+                const user = data.user || {};
+
+                // Verify this is a buyer account
+                if ((user.role || '').toLowerCase() !== 'buyer') {
+                    window.location.href = 'buyer.html';
+                    return;
+                }
+
+                // Update sidebar with user information
+                let displayName = user.name && user.name.trim() ? user.name.trim() : '';
+                if (!displayName) displayName = user.email || 'Buyer';
+                
+                document.getElementById('sidebarName').textContent = displayName;
+                document.getElementById('sidebarRole').textContent = (user.role || 'Buyer');
+                
+                // Update avatar if available
+                const avatar = user.profile_image && user.profile_image.trim() ? user.profile_image.trim() : 'assets/c1.png';
+                document.getElementById('sidebarAvatar').src = avatar;
+                
+                console.log('User data loaded successfully:', displayName);
+                
+            } catch (e) {
+                console.error('Failed to load user data:', e);
+                // On network error, still allow access but show fallback
+                document.getElementById('sidebarName').textContent = 'Buyer';
+                document.getElementById('sidebarRole').textContent = 'Guest';
+            }
+        }
+        
+        // Logout functionality
+        function handleLogout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('nk_buyer_chat');
+            window.location.href = 'buyer.html';
+        }
+
+        // Initialize page
+        loadMe();
+        renderChat();
+        scrollChatToBottom();
+        
+        // Add logout event listener
+        document.getElementById('logout').addEventListener('click', handleLogout);
+    </script>
+</body>
+</html>
